@@ -505,8 +505,6 @@ provider.decision("jev-1.14") // or { api: "openai-decisions" }
 
 Each model's [models.dev](https://models.dev) entry lists the APIs it serves.
 
-Unlike single-protocol providers, `@opencode/ai/providers/opencode` does not export a top-level `model(modelID, settings)` entrypoint: package paths never read the bundled catalog, and OpenCode routes language models across six APIs and three endpoints. Use `opencode(settings).model(id)` (or the protocol-specific provider path with OpenCode's base URL, as models.dev does); `@opencode/ai/providers/opencode/decisions` and `@opencode/ai/providers/opencode/transcriptions` remain package paths for those APIs.
-
 ## Venice AI
 
 `Venice` provides native Chat Completions with streaming tools and reasoning. `model` and `chat`
@@ -2036,11 +2034,11 @@ const chat = deepseek({ apiKey }).model("deepseek-chat")
 const tuned = fireworks({ apiKey }).model("accounts/fireworks/models/my-model")
 ```
 
-`@opencode/ai/providers` exports one function per provider (`openai`, `anthropic`, `google`, `deepseek`, …) and `Provider`. Each provider's package path (`@opencode/ai/providers/openai`) also exports `Settings`, option types, hosted tools, and—for every language provider except `@opencode/ai/providers/opencode` (which picks APIs per model from its bundled catalog via `opencode(settings).model(id)`)—its `model(modelID, settings)` entrypoint. `openaiCompatible` configures generic endpoints with an explicit `baseURL`.
+`@opencode/ai/providers` exports one function per provider (`openai`, `anthropic`, `google`, `deepseek`, …) and `Provider`. Each provider's package path (`@opencode/ai/providers/openai`) also exports its `model(modelID, settings)` (for language providers), `Settings`, option types and hosted tools. `openaiCompatible` configures generic endpoints with an explicit `baseURL`.
 
 ### Provider entrypoints
 
-Provider modules are available through dedicated exports from `@opencode/ai`. Each LLM entrypoint (except `@opencode/ai/providers/opencode`, see [OpenCode](#opencode)) exports `model(modelID, settings)`, where `settings` contains provider configuration plus common `headers` and `body` overlays.
+Provider modules are available through dedicated exports from `@opencode/ai`. Each LLM entrypoint exports `model(modelID, settings)`, where `settings` contains provider configuration plus common `headers` and `body` overlays.
 
 ```ts
 import { model } from "@opencode/ai/providers/openai/responses"
@@ -2111,7 +2109,7 @@ autocomplete, any string is accepted, and `provider.models` lists the bundled ID
 A second argument defines the model instead, and the bundled entry for the ID is not read: what the definition leaves
 out stays unknown, and nothing is merged in. `{ api }` alone is such a definition, so it builds the model as before.
 Connection settings (`apiKey`, `baseURL`, ...) are provider settings, not a definition, so they keep the bundled entry.
-Package paths (`@opencode/ai/providers/<P>`'s `model`) never read it: hosts that load them bring their own catalog.
+Package paths for `openai` and `anthropic` never read it: hosts that load them bring their own catalog. `@opencode/ai/providers/opencode`'s `model(id, settings)` delegates to `opencode(settings).model(id)` so bundled OpenCode models still select their API and endpoint.
 
 ```ts
 import { opencode } from "@opencode/ai/providers"
