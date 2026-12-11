@@ -28,7 +28,6 @@ import { Mistral } from "../src/providers/mistral.js"
 import { Moonshot } from "../src/providers/moonshot.js"
 import { OpenAI } from "../src/providers/openai.js"
 import { OpenAICompatible } from "../src/providers/openai-compatible.js"
-import { OpenAICompatibleResponses } from "../src/providers/openai-compatible-responses.js"
 import { OpenCode } from "../src/providers/opencode.js"
 import { OpenRouter } from "../src/providers/openrouter.js"
 import { TogetherAI } from "../src/providers/togetherai.js"
@@ -133,12 +132,6 @@ type AllProviderSettings = [
   Assert<Equal<Moonshot.Settings, Provider.SettingsOf<typeof Moonshot.moonshot>>>,
   Assert<Equal<OpenAI.Settings, Provider.SettingsOf<typeof OpenAI.openai>>>,
   Assert<Equal<OpenAICompatible.Settings, Provider.SettingsOf<typeof OpenAICompatible.openaiCompatible>>>,
-  Assert<
-    Equal<
-      OpenAICompatibleResponses.Settings,
-      Provider.SettingsOf<typeof OpenAICompatibleResponses.openaiCompatibleResponses>
-    >
-  >,
   Assert<Equal<OpenCode.Settings, Provider.SettingsOf<typeof OpenCode.opencode>>>,
   Assert<Equal<OpenRouter.Settings, Provider.SettingsOf<typeof OpenRouter.openrouter>>>,
   Assert<Equal<TogetherAI.Settings, Provider.SettingsOf<typeof TogetherAI.togetherai>>>,

@@ -626,7 +626,6 @@ const PROTOCOLS = new Map(
           "@opencode/ai/providers/minimax/chat",
           "@opencode/ai/providers/mistral",
           "@opencode/ai/providers/google-vertex/mistral",
-          "@opencode/ai/providers/opencode",
           "@opencode/ai/providers/togetherai",
         ],
       ],
